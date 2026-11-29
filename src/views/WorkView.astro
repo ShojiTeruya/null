@@ -2,6 +2,7 @@
 // 作品の頁：見開き（作品の頁＋章題の頁）。日本語は右から、英語は左から読む。
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Verse from '../components/Verse.astro';
 import { site, ui, type Lang } from '../data/site';
 import { categories, isLongPoem, poemExcerpt, works, type Work, type WorkImage } from '../data/works';
 import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
@@ -96,10 +97,9 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
             <div class="original">
               <p class="original__label">{t.original}</p>
               <div class="poem-scroll">
-                <p class="poem poem--v poem--small focus-in" lang="ja">
-                  {work.poem.ja}
-                </p>
+                <Verse text={work.poem.ja} class="poem poem--v poem--small verse--ink" lang="ja" />
               </div>
+              <p class="scroll-hint" aria-hidden="true">{t.scrollHint}</p>
             </div>
           )
         }
@@ -111,7 +111,7 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
           work.images &&
             work.images.map((image, n) => (
               <figure class="plate">
-                <button class="plate__zoom" type="button" data-zoom={zoomed[n].src} data-alt={image.alt[lang]} aria-label={t.enlarge}>
+                <button class="plate__zoom" type="button" data-zoom={zoomed[n].src} data-alt={image.alt[lang]} data-cursor={t.cursor} aria-label={t.enlarge}>
                   <Picture
                     src={image.src}
                     alt={image.alt[lang]}
@@ -131,8 +131,9 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
         {
           work.poem && (
             <div class="poem-scroll">
-              <p class:list={['poem', 'focus-in', lang === 'ja' ? 'poem--v' : 'poem--en']}>{work.poem[lang]}</p>
+              <Verse text={work.poem[lang]} class={`poem verse--ink ${lang === 'ja' ? 'poem--v' : 'poem--en'}`} />
             </div>
+            <p class="scroll-hint" aria-hidden="true">{t.scrollHint}</p>
           )
         }
       </div>

@@ -11,16 +11,17 @@ interface Props {
   href?: string;
   caption?: string;
   lacquer?: boolean;
+  id?: string;
 }
 
-const { src, alt, mode, href, caption, lacquer = false } = Astro.props;
+const { src, alt, mode, href, caption, lacquer = false, id } = Astro.props;
 const ratio = src.width / src.height;
 const sizes = mode === 'bleed' ? '100vw' : `(min-width: 860px) calc((100vh - 56px) * ${ratio.toFixed(3)}), 100vw`;
 const widths = mode === 'bleed' ? [640, 960, 1280, 1920, 2560] : [640, 960, 1280, 1600, 2048];
 const Body = href ? 'a' : 'div';
 ---
 
-<section class:list={['plate-page', `plate-page--${mode}`, lacquer && 'tone-lacquer']} aria-label={caption ?? alt}>
+<section id={id} class:list={['plate-page', `plate-page--${mode}`, lacquer && 'tone-lacquer']} aria-label={caption ?? alt}>
   <Body class="plate-page__body" href={href}>
     <div class="plate-page__frame">
       <Picture

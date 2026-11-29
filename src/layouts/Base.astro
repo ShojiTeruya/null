@@ -112,7 +112,7 @@ const ogImageUrl = abs(ogImage);
 
     <script>
       // 霧から浮かび上がる：画面に入った図版・詩に焦点が合う（スマホでも動く）
-      const emerging = document.querySelectorAll<HTMLElement>('.emerge');
+      const emerging = document.querySelectorAll<HTMLElement>('.emerge, [data-draw]');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -148,6 +148,77 @@ const ogImageUrl = abs(ogImage);
           link.addEventListener('blur', leave);
         });
       }
+
+      // ツメ：画面の中央にある節の見出しを示す
+      const thumbLinks = document.querySelectorAll<HTMLAnchorElement>('[data-thumb]');
+      if (thumbLinks.length && 'IntersectionObserver' in window) {
+        const thumbObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              thumbLinks.forEach((link) => {
+                if (link.dataset.thumb === entry.target.id) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+              });
+            }
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        thumbLinks.forEach((link) => {
+          const section = document.getElementById(link.dataset.thumb ?? '');
+          if (section) thumbObserver.observe(section);
+        });
+      }
+
+      // 章の頁は ← → キーでめくれる（和書は左へ進む）
+      const pagerStart = document.querySelector<HTMLAnchorElement>('.pager__start a');
+      const pagerEnd = document.querySelector<HTMLAnchorElement>('.pager__end a');
+      if (pagerStart || pagerEnd) {
+        document.addEventListener('keydown', (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          if (document.querySelector('dialog[open]')) return;
+          const target = event.target instanceof Element ? event.target : null;
+          if (target?.closest('input, textarea, select, [contenteditable], .poem-scroll')) return;
+          if (event.key === 'ArrowLeft' && pagerStart) pagerStart.click();
+          if (event.key === 'ArrowRight' && pagerEnd) pagerEnd.click();
+        });
+      }
+
+      // 図版の上では「拡大」と書いた丸いカーソルを出す（マウス操作のときだけ）
+      const zoomables = document.querySelectorAll<HTMLElement>('[data-cursor]');
+      if (zoomables.length && matchMedia('(pointer: fine)').matches) {
+        const cursor = document.createElement('div');
+        cursor.className = 'cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        cursor.textContent = zoomables[0].dataset.cursor ?? '';
+        document.body.append(cursor);
+        document.documentElement.classList.add('has-cursor');
+        const move = (event: PointerEvent) => {
+          cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+        };
+        zoomables.forEach((element) => {
+          element.addEventListener('pointerenter', (event) => {
+            move(event);
+            cursor.classList.add('is-visible');
+          });
+          element.addEventListener('pointermove', move);
+          element.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+        });
+      }
+
+      // 長い縦書きの詩：はみ出しているときだけ案内と端のぼかしを出す
+      document.querySelectorAll<HTMLElement>('.poem-scroll').forEach((box) => {
+        const update = () => {
+          const overflowing = box.scrollWidth > box.clientWidth + 2;
+          const travelled = Math.abs(box.scrollLeft);
+          box.classList.toggle('is-overflowing', overflowing);
+          box.classList.toggle('is-scrolled', travelled > 24);
+          box.classList.toggle('is-end', travelled + box.clientWidth >= box.scrollWidth - 2);
+        };
+        update();
+        box.addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update);
+      });
 
       // 作品の拡大表示
       const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer');

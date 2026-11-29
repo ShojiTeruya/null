@@ -1,0 +1,26 @@
+---
+// ツメ（本の小口に付く見出し）：トップの各節へ移動でき、今どの頁にいるかを示す。
+// 和書は小口が左、洋書は右にあるので、言語によって左右を入れ替える。
+import { ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  items: { id: string; label: string }[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<nav class="thumbs" aria-label={ui[lang].thumbs.label}>
+  <ol class="thumbs__list" role="list">
+    {
+      items.map((item) => (
+        <li>
+          <a class="thumbs__link" href={`#${item.id}`} data-thumb={item.id}>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

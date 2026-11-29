@@ -149,7 +149,7 @@ main:focus {
 
 /* 小見出し */
 .label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0.32em;
@@ -172,7 +172,7 @@ html[lang='en'] .label {
   gap: 8px 24px;
   min-height: var(--head-h);
   padding: 14px var(--margin);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   letter-spacing: 0.3em;
 }
@@ -216,7 +216,7 @@ html[lang='en'] .head {
 }
 
 html[lang='en'] .head__nav a {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -260,7 +260,7 @@ html[lang='en'] .title-page {
 .book-title__name {
   writing-mode: vertical-rl;
   align-self: flex-end;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.5em;
   color: var(--ink-soft);
 }
@@ -284,7 +284,7 @@ html[lang='en'] .book-title__main {
 html[lang='en'] .book-title__name {
   writing-mode: horizontal-tb;
   align-self: auto;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -353,7 +353,7 @@ html[lang='en'] .book-title__name {
 .stage__caption {
   min-height: 1.8em;
   margin-top: 18px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.24em;
   text-align: center;
   color: var(--ink-soft);
@@ -376,7 +376,7 @@ html[lang='ja'] .toc {
 }
 
 .toc__label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.5em;
   color: var(--muted);
@@ -435,7 +435,7 @@ html[lang='en'] .toc {
 
 html[lang='en'] .toc__label {
   margin-bottom: 14px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -572,7 +572,7 @@ html[lang='en'] .preface__text {
 
 .more {
   margin-top: 12px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.24em;
 }
 
@@ -680,7 +680,7 @@ html[lang='en'] .cv {
   min-height: 56px;
   margin: 0;
   padding: 16px var(--margin);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.22em;
   color: var(--ink-soft);
 }
@@ -746,10 +746,12 @@ html[lang='ja'] .chapter__head {
   writing-mode: vertical-rl;
 }
 
+/* 章番号：頁でいちばん大きな文字。小さな章題との対比で緊張感をつくる */
 .chapter__no {
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  color: var(--ink-soft);
+  font-size: clamp(3.25rem, 6.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
 /* 章題も大きく */
@@ -761,20 +763,20 @@ html[lang='ja'] .chapter__head {
 }
 
 .chapter__meta {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.3em;
   color: var(--ink-soft);
 }
 
 /* 縦組みでは番号・題・分類を階段状にずらす */
 html[lang='ja'] .chapter__title {
-  margin-right: 1.2em;
-  padding-top: 2.4em;
+  margin-right: 1.4em;
+  padding-top: 4.6em;
 }
 
 html[lang='ja'] .chapter__meta {
   margin-right: 1em;
-  padding-top: 5.6em;
+  padding-top: 9em;
 }
 
 .chapter__statement {
@@ -809,9 +811,9 @@ html[lang='en'] .chapter__head {
 }
 
 html[lang='en'] .chapter__no {
-  font-size: 1rem;
+  font-size: clamp(3rem, 6vw, 5.25rem);
   font-style: italic;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 
 html[lang='en'] .chapter__title {
@@ -864,7 +866,7 @@ html[lang='en'] .chapter__meta {
 }
 
 .plate__caption {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -884,7 +886,7 @@ html[lang='en'] .chapter__meta {
 }
 
 .poem--small {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 2.5;
   letter-spacing: 0.32em;
 }
@@ -907,7 +909,7 @@ html[lang='en'] .chapter__meta {
 
 .original__label {
   writing-mode: vertical-rl;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1009,12 +1011,12 @@ html[lang='en'] .pager {
 }
 
 .pager__mid {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
 html[lang='en'] .pager__mid {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -1025,7 +1027,7 @@ html[lang='en'] .pager__mid {
 
 .pager__dir {
   margin-inline: 0 1.2em;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -1075,7 +1077,7 @@ html[lang='en'] .pager__dir {
   border: 0;
   background: none;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.24em;
   color: var(--ink-soft);
   cursor: pointer;
@@ -1110,7 +1112,7 @@ html[lang='en'] .pager__dir {
   display: grid;
   gap: 2px;
   margin-top: 14px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -1142,7 +1144,7 @@ html[lang='en'] .profile__caption {
 
 html[lang='en'] .profile__caption [lang='ja'] {
   font-family: var(--ja);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-style: normal;
   letter-spacing: 0.3em;
 }
@@ -1173,13 +1175,13 @@ html[lang='en'] .profile__caption [lang='ja'] {
 
 .colophon__title {
   margin-bottom: 12px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.5em;
 }
 
 html[lang='en'] .colophon__title {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -1248,7 +1250,7 @@ html[lang='en'] .colophon__alt {
 .colophon__lead {
   width: min(100%, 25rem);
   margin-top: 14px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -1272,7 +1274,7 @@ html[lang='en'] .colophon__lead {
   width: 100%;
   margin-top: 40px;
   font-family: var(--en);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -1478,7 +1480,181 @@ html[lang='en'] .colophon__lead {
   }
 }
 
+/* ---------- 紙の質感・補助 ---------- */
+
+/* 紙のごく薄い繊維感（図版の上には乗らない） */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-tone='lacquer'] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 画面には出さず、読み上げには届ける */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 詩は一行ずつ（縦組みでは一列ずつ）。改行は span で表すので空白は詰める */
+.verse {
+  white-space: normal;
+}
+
+.verse__line {
+  display: block;
+}
+
+/* ---------- ツメ（トップの節の見出し） ---------- */
+
+.thumbs {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .thumbs {
+    position: fixed;
+    top: 50%;
+    left: 18px;
+    z-index: 20;
+    display: block;
+    translate: 0 -50%;
+  }
+
+  html[lang='en'] .thumbs {
+    right: 18px;
+    left: auto;
+  }
+
+  .thumbs__list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .thumbs__link {
+    position: relative;
+    display: block;
+    padding: 2px 0 2px 12px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s var(--ease);
+  }
+
+  html[lang='en'] .thumbs__link {
+    padding: 2px 12px 2px 0;
+    text-align: right;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* 今いる節に短い罫を添える */
+  .thumbs__link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition:
+      opacity 0.3s var(--ease),
+      width 0.3s var(--ease);
+  }
+
+  html[lang='en'] .thumbs__link::before {
+    right: 0;
+    left: auto;
+  }
+
+  .thumbs__link:hover,
+  .thumbs__link[aria-current] {
+    color: var(--ink);
+  }
+
+  .thumbs__link[aria-current]::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- 拡大カーソル ---------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease),
+    scale 0.4s var(--ease);
+}
+
+.cursor.is-visible {
+  opacity: 0.9;
+  scale: 1;
+}
+
+html.has-cursor .plate__zoom {
+  cursor: none;
+}
+
+/* ---------- 長い縦書きの詩の案内 ---------- */
+
+.scroll-hint {
+  display: none;
+  justify-self: end;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  transition: opacity 0.4s var(--ease);
+}
+
+.poem-scroll.is-overflowing + .scroll-hint {
+  display: block;
+}
+
+.poem-scroll.is-scrolled + .scroll-hint {
+  opacity: 0;
+}
+
+/* まだ続きがある側（左）の端をぼかす */
+.poem-scroll.is-overflowing:not(.is-end) {
+  mask-image: linear-gradient(to left, #000 82%, transparent);
+}
+
+html[lang='en'] .original .scroll-hint {
+  justify-self: start;
+}
+
 /* ---------- 動き：霧から浮かび上がる（動きを減らす設定では無効） ---------- */
+
+@property --draw {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .focus-in {
@@ -1499,14 +1675,57 @@ html[lang='en'] .colophon__lead {
     opacity: 1;
   }
 
+  /* 題：一文字ずつ、墨がにじむように現れる */
+  html.js .ink__char {
+    display: inline-block;
+    animation: ink-in 1.4s var(--ease) both;
+    animation-delay: calc(var(--i) * 140ms + 250ms);
+  }
+
+  /* 詩：一行ずつ（縦組みでは右の列から）現れる */
+  html.js .verse.emerge {
+    filter: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  html.js .verse.emerge:not(.is-clear) .verse__line {
+    opacity: 0;
+  }
+
+  html.js .verse--ink .verse__line,
+  html.js .verse.emerge.is-clear .verse__line {
+    animation: ink-in 1.2s var(--ease) both;
+    animation-delay: calc(min(var(--i), 24) * 110ms + 200ms);
+  }
+
+  /* 口絵の霧はゆっくり流れる */
+  .plate-page--bleed .plate-page__img.is-clear {
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+
+  /* 奥付の円相は、画面に入ると一筆で描かれる */
+  html.js .colophon__mark {
+    --draw: 0deg;
+    mask-image: conic-gradient(from 75deg, #000 var(--draw), transparent 0);
+    transition: --draw 2.2s var(--ease);
+  }
+
+  html.js .colophon__mark.is-clear {
+    --draw: 360deg;
+  }
+
+  /* 頁をめくるときも、霧がかかって晴れる */
   @view-transition {
     navigation: auto;
   }
 
-  ::view-transition-old(root),
+  ::view-transition-old(root) {
+    animation: fog-out 0.42s var(--ease) both;
+  }
+
   ::view-transition-new(root) {
-    animation-duration: 0.35s;
-    animation-timing-function: var(--ease);
+    animation: fog-in 0.62s var(--ease) both;
   }
 }
 
@@ -1529,6 +1748,40 @@ html[lang='en'] .colophon__lead {
   to {
     filter: blur(0);
     opacity: 1;
+  }
+}
+
+@keyframes ink-in {
+  from {
+    filter: blur(7px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.02) translate3d(-0.6%, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(0.6%, -0.6%, 0);
+  }
+}
+
+@keyframes fog-out {
+  to {
+    filter: blur(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes fog-in {
+  from {
+    filter: blur(8px);
+    opacity: 0;
   }
 }
 

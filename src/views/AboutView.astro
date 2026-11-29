@@ -3,6 +3,7 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Recognition from '../components/Recognition.astro';
+import Verse from '../components/Verse.astro';
 import portrait from '../assets/images/profile.jpg';
 import { site, statement, ui, type Lang } from '../data/site';
 import { otherLang } from '../lib/i18n';
@@ -51,7 +52,7 @@ const personImage = await getImage({ src: portrait, width: 800, format: 'jpg' })
     </div>
 
     <div class="spread__page spread__page--secondary">
-      <p class="preface__text focus-in">{statement[lang]}</p>
+      <Verse text={statement[lang]} class="preface__text verse--ink" />
     </div>
   </article>
 

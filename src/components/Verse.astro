@@ -1,0 +1,22 @@
+---
+// 詩の組版：一行ずつ span にする（縦組みでは一行が一列）。
+// 行番号を --i に渡し、墨がにじむように一行ずつ現れる演出に使う。空行は連の区切り。
+interface Props {
+  text: string;
+  class?: string;
+  lang?: string;
+}
+
+const { text, class: className, lang } = Astro.props;
+const lines = text.split('\n');
+---
+
+<p class:list={['verse', className]} lang={lang}>
+  {
+    lines.map((line, i) => (
+      <span class:list={['verse__line', line === '' && 'verse__line--gap']} style={`--i:${i}`}>
+        {line === '' ? '　' : line}
+      </span>
+    ))
+  }
+</p>

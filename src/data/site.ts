@@ -66,6 +66,9 @@ export const ui = {
     enlarge: '拡大して見る',
     close: '閉じる',
     contactLead: '展示・出版・その他のご依頼は、メールにてご連絡ください。',
+    cursor: '拡大',
+    scrollHint: '← 左へ読み進める',
+    thumbs: { label: '頁の見出し', title: '扉', plate: '口絵', preface: '序', colophon: '奥付' },
   },
   en: {
     siteTitle: 'Shoji Teruya | 瑛彌 翔弛 — Poetry, Fiction, Photography, Urushi',
@@ -100,5 +103,8 @@ export const ui = {
     enlarge: 'View larger',
     close: 'Close',
     contactLead: 'For exhibitions, publications, and other inquiries, please get in touch by email.',
+    cursor: 'View',
+    scrollHint: '← Scroll to read',
+    thumbs: { label: 'Sections', title: 'Title', plate: 'Plate', preface: 'Preface', colophon: 'Colophon' },
   },
 } as const;
