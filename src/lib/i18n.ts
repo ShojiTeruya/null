@@ -25,14 +25,14 @@ export function kanjiNumber(n: number): string {
   return `${tens > 1 ? KANJI[tens] : ''}十${ones ? KANJI[ones] : ''}`;
 }
 
-/** 1 → i、4 → iv（欧文の章番号） */
+/** 1 → I、4 → IV（欧文の章番号。漢数字と量感を揃えるため大文字） */
 export function roman(n: number): string {
   const table: [number, string][] = [
-    [10, 'x'],
-    [9, 'ix'],
-    [5, 'v'],
-    [4, 'iv'],
-    [1, 'i'],
+    [10, 'X'],
+    [9, 'IX'],
+    [5, 'V'],
+    [4, 'IV'],
+    [1, 'I'],
   ];
   let out = '';
   for (const [value, numeral] of table) {
