@@ -877,7 +877,7 @@ html[lang='en'] .chapter__meta {
   writing-mode: vertical-rl;
   inline-size: max-content;
   font-family: var(--ja);
-  font-size: 0.75rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem); /* 詩は読ませるもの：16〜18px */
   line-height: 2.7;
   letter-spacing: 0.38em;
 }
@@ -890,7 +890,7 @@ html[lang='en'] .chapter__meta {
 
 .poem--en {
   font-family: var(--en);
-  font-size: 0.8125rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
   font-style: italic;
   line-height: 1.55;
 }
@@ -950,6 +950,13 @@ html[lang='ja'] .spread--long::after {
 html[lang='ja'] .spread--long .spread__page--primary {
   grid-column: 1;
   padding-inline: 0;
+}
+
+/* 長い詩は行間を詰めて、PC では一画面に収める */
+html[lang='ja'] .spread--long .poem--v {
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 0.3em;
 }
 
 html[lang='ja'] .spread--long .spread__page--secondary {
