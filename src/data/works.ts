@@ -90,9 +90,29 @@ export const works: Work[] = [
     category: 'poetry',
     year: 2026,
     title: { ja: '踏切', en: 'One' },
+    // 連の区切りは空行（\n\n）。長い詩は、トップでは第一連だけを見せる
     poem: {
-      ja: '私の手\n踏切ひとつ\nあなたの手',
-      en: 'My hand\none crossing\nyour hand',
+      ja: [
+        '踏切はひとつしかないのに\n春が何度もひかれていた',
+        '欄干のそば\n桜の行進\n踏み込む足の裏へ\nやわらかい土を増やした',
+        '夏には\n蝉の殻が鳴いていた\n誰もいない線路際で\n踏み込むたび\n土が足首まで来た',
+        'ジャリ\n秋、\n腐った銀杏で\n靴底がわずかに\n遅れる',
+        'その一拍ぶんだけ',
+        'わたしは一歩ずつ\n切れていく\n線路を渡るたび\n境目が遅れて来て\n人、\n事、\nわたしを裂く',
+      ].join('\n\n'),
+      // 英訳は下訳（作者の確認待ち）
+      en: [
+        'There is only one crossing,\nyet spring was run over\nagain and again',
+        'By the railing\na procession of cherry blossoms\nlaid more soft earth\nbeneath the soles that stepped in',
+        'In summer\nthe cicada shells were singing\nby the empty tracks\neach time I stepped in\nthe earth came up to my ankles',
+        'Crunch —\nautumn,\nrotten ginkgo\nholds my shoe\na fraction behind',
+        'by just that one beat',
+        'step by step\nI come apart\neach time I cross the tracks\nthe border arrives late\nand people,\nthings,\ntear me open',
+      ].join('\n\n'),
     },
   },
 ];
+
+/** 長い詩（連が複数あるもの）の第一連。トップの図版や口絵ではこれだけを見せる */
+export const poemExcerpt = (text: string) => text.split('\n\n')[0];
+export const isLongPoem = (text: string) => text.includes('\n\n');

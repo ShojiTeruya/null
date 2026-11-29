@@ -3,7 +3,7 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site, ui, type Lang } from '../data/site';
-import { categories, works, type Work, type WorkImage } from '../data/works';
+import { categories, isLongPoem, poemExcerpt, works, type Work, type WorkImage } from '../data/works';
 import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
 import { artwork, graph } from '../lib/schema';
 
@@ -34,7 +34,8 @@ const zoomed = work.images
   : [];
 
 const name = site.name[lang];
-const poemInline = work.poem ? work.poem[lang].replaceAll('\n', lang === 'ja' ? '／' : ' / ') : '';
+const poemInline = work.poem ? poemExcerpt(work.poem[lang]).replaceAll('\n', lang === 'ja' ? '／' : ' / ') : '';
+const longPoem = work.poem ? isLongPoem(work.poem.ja) : false;
 const description = {
   photo: { ja: `${name}の写真作品『${title}』（${work.year}）。`, en: `${title} (${work.year}), a photographic work by ${name}.` },
   urushi: { ja: `${name}の漆芸作品「${title}」（${work.year}）。`, en: `${title} (${work.year}), an urushi (Japanese lacquer) work by ${name}.` },
@@ -67,7 +68,7 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
   tone={work.category === 'urushi' ? 'lacquer' : 'paper'}
 >
   <article class="chapter">
-    <div class="spread spread--chapter">
+    <div class:list={['spread', 'spread--chapter', longPoem && 'spread--long']}>
       <!-- 章題の頁 -->
       <div class="spread__page spread__page--secondary">
         <header class="chapter__head">
@@ -92,9 +93,11 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
           lang === 'en' && work.poem && (
             <div class="original">
               <p class="original__label">{t.original}</p>
-              <p class="poem poem--v poem--small focus-in" lang="ja">
-                {work.poem.ja}
-              </p>
+              <div class="poem-scroll">
+                <p class="poem poem--v poem--small focus-in" lang="ja">
+                  {work.poem.ja}
+                </p>
+              </div>
             </div>
           )
         }
@@ -125,7 +128,9 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
         }
         {
           work.poem && (
-            <p class:list={['poem', 'focus-in', lang === 'ja' ? 'poem--v' : 'poem--en']}>{work.poem[lang]}</p>
+            <div class="poem-scroll">
+              <p class:list={['poem', 'focus-in', lang === 'ja' ? 'poem--v' : 'poem--en']}>{work.poem[lang]}</p>
+            </div>
           )
         }
       </div>

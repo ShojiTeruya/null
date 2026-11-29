@@ -912,6 +912,50 @@ html[lang='en'] .chapter__meta {
   color: var(--muted);
 }
 
+/* 長い縦書きの詩：入りきらないときは横にスクロール（右から読み始める） */
+.poem-scroll {
+  justify-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  direction: rtl; /* スクロールの起点を右端に */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+
+.poem-scroll > .poem {
+  direction: ltr;
+  flex: none;
+}
+
+html[lang='en'] .poem-scroll {
+  direction: ltr;
+}
+
+html[lang='en'] .poem-scroll > .poem--v {
+  margin-left: auto; /* 原文（縦書き）は右寄せ */
+}
+
+/* 長い詩の章：詩を見開きいっぱいに組み、章題は右（英語は詩の右に原文） */
+html[lang='ja'] .spread--long {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+html[lang='ja'] .spread--long::after {
+  display: none;
+}
+
+html[lang='ja'] .spread--long .spread__page--primary {
+  grid-column: 1;
+  padding-inline: 0;
+}
+
+html[lang='ja'] .spread--long .spread__page--secondary {
+  grid-column: 2;
+}
+
 /* 前後の章 */
 .pager {
   display: grid;
@@ -1342,6 +1386,16 @@ html[lang='en'] .colophon__lead {
     grid-row: 2;
     justify-self: center;
     margin-top: 12px;
+  }
+
+  /* 長い詩の章もスマホでは一段組（章題 → 詩） */
+  html[lang='ja'] .spread--long {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[lang='ja'] .spread--long .spread__page--primary,
+  html[lang='ja'] .spread--long .spread__page--secondary {
+    grid-column: 1;
   }
 
   /* 口絵：スマホでは横幅いっぱい */
