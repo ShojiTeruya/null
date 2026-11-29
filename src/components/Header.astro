@@ -1,0 +1,27 @@
+---
+// 柱（ランニングヘッド）：本の余白に入る小さな見出しのように、控えめに置く
+import { site, ui, type Lang } from '../data/site';
+import { localize, otherLang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const home = localize(lang, '/');
+---
+
+<header class="head">
+  <p class="head__name"><a href={home}>{site.name[lang]}</a></p>
+  <nav class="head__nav" aria-label={t.nav.label}>
+    <a href={`${home}#contents`}>{t.nav.works}</a>
+    <a href={localize(lang, '/about/')} aria-current={path === '/about/' ? 'page' : undefined}>{t.nav.about}</a>
+    <a href="#contact">{t.nav.contact}</a>
+    <a class="head__lang" href={localize(other, path)} hreflang={other} lang={other} aria-label={t.switchTo}>
+      {t.switchShort}
+    </a>
+  </nav>
+</header>

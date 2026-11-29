@@ -1,0 +1,178 @@
+---
+// 作品の頁：見開き（作品の頁＋章題の頁）。日本語は右から、英語は左から読む。
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, ui, type Lang } from '../data/site';
+import { categories, works, type Work, type WorkImage } from '../data/works';
+import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
+import { artwork, graph } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+  work: Work;
+}
+
+const { lang, work } = Astro.props;
+const t = ui[lang];
+const home = localize(lang, '/');
+const index = works.findIndex((w) => w.slug === work.slug);
+const no = chapterNo(index + 1, lang);
+const prev = index > 0 ? works[index - 1] : null;
+const next = index < works.length - 1 ? works[index + 1] : null;
+const category = categories[work.category][lang];
+const title = work.title[lang];
+const cover = work.images?.[0];
+
+// SNS 共有用の画像（1200×630 に切り出し）
+const og = cover
+  ? await getImage({ src: cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 })
+  : undefined;
+
+// 拡大表示用の大きな画像
+const zoomed = work.images
+  ? await Promise.all(work.images.map((image) => getImage({ src: image.src, width: 2400, format: 'webp', quality: 86 })))
+  : [];
+
+const name = site.name[lang];
+const poemInline = work.poem ? work.poem[lang].replaceAll('\n', lang === 'ja' ? '／' : ' / ') : '';
+const description = {
+  photo: { ja: `${name}の写真作品『${title}』（${work.year}）。`, en: `${title} (${work.year}), a photographic work by ${name}.` },
+  urushi: { ja: `${name}の漆芸作品「${title}」（${work.year}）。`, en: `${title} (${work.year}), an urushi (Japanese lacquer) work by ${name}.` },
+  poetry: { ja: `${name}の詩「${title}」（${work.year}）。${poemInline}`, en: `“${title}” (${work.year}), a poem by ${name}. ${poemInline}` },
+  fiction: { ja: `${name}の小説「${title}」（${work.year}）。`, en: `“${title}” (${work.year}), fiction by ${name}.` },
+}[work.category][lang];
+
+const meta = lang === 'ja' ? `${category}・${kanjiDigits(work.year)}` : `${category}, ${work.year}`;
+
+// 見開きの片側に収まる大きさで画像を読み込む
+const sizesFor = (image: WorkImage) => {
+  const ratio = image.src.width / image.src.height;
+  const desktop = ratio <= 1 ? `calc(min(70vh, 680px) * ${ratio.toFixed(3)})` : 'min(40vw, 560px)';
+  return `(min-width: 860px) ${desktop}, 90vw`;
+};
+
+const link = (w: Work) => localize(lang, `/works/${w.slug}/`);
+const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
+---
+
+<Base
+  lang={lang}
+  path={`/works/${work.slug}/`}
+  title={title}
+  description={description}
+  ogImage={og?.src}
+  ogImageAlt={cover?.alt[lang]}
+  ogType="article"
+  jsonLd={graph(artwork(work, lang, og?.src))}
+  tone={work.category === 'urushi' ? 'lacquer' : 'paper'}
+>
+  <article class="chapter">
+    <div class="spread spread--chapter">
+      <!-- 章題の頁 -->
+      <div class="spread__page spread__page--secondary">
+        <header class="chapter__head">
+          <p class="chapter__no">{no}</p>
+          <h1 class="chapter__title">{title}</h1>
+          <p class="chapter__meta">{meta}</p>
+          {work.statement && <p class="chapter__statement">{work.statement[lang]}</p>}
+          {
+            work.details && (
+              <dl class="chapter__details">
+                {work.details[lang].map((item) => (
+                  <div>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+        </header>
+        {
+          lang === 'en' && work.poem && (
+            <div class="original">
+              <p class="original__label">{t.original}</p>
+              <p class="poem poem--v poem--small focus-in" lang="ja">
+                {work.poem.ja}
+              </p>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- 作品の頁 -->
+      <div class="spread__page spread__page--primary">
+        {
+          work.images &&
+            work.images.map((image, n) => (
+              <figure class="plate">
+                <button class="plate__zoom" type="button" data-zoom={zoomed[n].src} data-alt={image.alt[lang]} aria-label={t.enlarge}>
+                  <Picture
+                    src={image.src}
+                    alt={image.alt[lang]}
+                    formats={['avif', 'webp']}
+                    widths={[640, 960, 1280, 1600, 2048]}
+                    sizes={sizesFor(image)}
+                    quality={82}
+                    priority={n === 0}
+                    loading={n === 0 ? 'eager' : 'lazy'}
+                    class:list={['plate__img', n === 0 ? 'focus-in' : 'emerge']}
+                  />
+                </button>
+                {image.caption && <figcaption class="plate__caption">{image.caption[lang]}</figcaption>}
+              </figure>
+            ))
+        }
+        {
+          work.poem && (
+            <p class:list={['poem', 'focus-in', lang === 'ja' ? 'poem--v' : 'poem--en']}>{work.poem[lang]}</p>
+          )
+        }
+      </div>
+    </div>
+
+    <!-- 前後の章（日本語は左へ進む） -->
+    <nav class="pager" aria-label={t.pager}>
+      {
+        lang === 'ja' ? (
+          <>
+            <p class="pager__start">
+              {next && (
+                <a href={link(next)} rel="next"><span class="pager__dir">← {t.next}</span>{chapterOf(next)}　{next.title.ja}</a>
+              )}
+            </p>
+            <p class="pager__mid"><a href={`${home}#contents`}>{t.contents}</a></p>
+            <p class="pager__end">
+              {prev && (
+                <a href={link(prev)} rel="prev">{chapterOf(prev)}　{prev.title.ja}<span class="pager__dir">{t.prev} →</span></a>
+              )}
+            </p>
+          </>
+        ) : (
+          <>
+            <p class="pager__start">
+              {prev && (
+                <a href={link(prev)} rel="prev"><span class="pager__dir">← {t.prev}</span>{chapterOf(prev)}. {prev.title.en}</a>
+              )}
+            </p>
+            <p class="pager__mid"><a href={`${home}#contents`}>{t.contents}</a></p>
+            <p class="pager__end">
+              {next && (
+                <a href={link(next)} rel="next">{chapterOf(next)}. {next.title.en}<span class="pager__dir">{t.next} →</span></a>
+              )}
+            </p>
+          </>
+        )
+      }
+    </nav>
+  </article>
+
+  {
+    work.images && (
+      <dialog class="viewer" aria-label={title}>
+        <div class="viewer__frame" />
+        <button class="viewer__close" type="button">{t.close}</button>
+      </dialog>
+    )
+  }
+</Base>

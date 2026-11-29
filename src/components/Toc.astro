@@ -1,0 +1,46 @@
+---
+// 目次：日本語は縦組み（右から左へ）、英語は欧文の本の目次。
+// 項目にカーソルを合わせると、扉の図版がその作品に切り替わる（data-stage-*）。
+import type { Lang } from '../data/site';
+import { ui } from '../data/site';
+import { categories, works } from '../data/works';
+import { chapterNo, localize } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<nav class="toc" id="contents" aria-labelledby="contents-heading">
+  <h2 class="toc__label" id="contents-heading">{t.contents}</h2>
+  <ol class="toc__list" role="list">
+    {
+      works.map((work, i) => {
+        const no = chapterNo(i + 1, lang);
+        const category = categories[work.category][lang];
+        const caption =
+          lang === 'ja'
+            ? `${no}　${work.title.ja}　${category}`
+            : `${no}. ${work.title.en} — ${category}, ${work.year}`;
+        return (
+          <li>
+            <a
+              class="toc__link"
+              href={localize(lang, `/works/${work.slug}/`)}
+              data-stage-key={work.slug}
+              data-stage-caption={caption}
+            >
+              <span class="toc__no">{no}</span>
+              <span class="toc__title">{work.title[lang]}</span>
+              <span class="toc__leader" aria-hidden="true" />
+              <span class="toc__cat">{category}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

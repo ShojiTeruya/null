@@ -1,0 +1,62 @@
+---
+// 略歴：見開き（肖像と名前の頁＋ステートメントと経歴の頁）
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Recognition from '../components/Recognition.astro';
+import portrait from '../assets/images/profile.jpg';
+import { site, statement, ui, type Lang } from '../data/site';
+import { otherLang } from '../lib/i18n';
+import { graph, profilePage } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const personImage = await getImage({ src: portrait, width: 800, format: 'jpg' });
+---
+
+<Base
+  lang={lang}
+  path="/about/"
+  title={t.about}
+  description={t.aboutDescription}
+  ogType="profile"
+  jsonLd={graph(profilePage(lang, personImage.src))}
+>
+  <article class="spread spread--about">
+    <div class="spread__page spread__page--primary">
+      <div class="profile">
+        <h1 class="profile__name">{site.name[lang]}</h1>
+        <figure class="profile__portrait">
+          <Picture
+            src={portrait}
+            alt={t.portraitAlt}
+            formats={['avif', 'webp']}
+            widths={[400, 640, 960]}
+            sizes="(min-width: 860px) 300px, 70vw"
+            quality={80}
+            priority
+            class="focus-in"
+          />
+          <figcaption class="profile__caption">
+            <span lang={other}>{site.name[other]}</span>
+            <span>{t.disciplines}</span>
+            <span>{t.basedIn}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="spread__page spread__page--secondary">
+      <p class="preface__text focus-in">{statement[lang]}</p>
+    </div>
+  </article>
+
+  <section class="about-cv" aria-labelledby="recognition-heading">
+    <h2 class="label" id="recognition-heading">{t.recognition}</h2>
+    <Recognition lang={lang} />
+  </section>
+</Base>

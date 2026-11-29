@@ -1,0 +1,46 @@
+---
+// 奥付：本の最後の頁のように、作家・拠点・連絡先を記す
+import { Image } from 'astro:assets';
+import mark from '../assets/images/enso-mark.png';
+import { site, ui, type Lang } from '../data/site';
+import { localize, otherLang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="colophon" id="contact">
+  <div class="colophon__box">
+    <h2 class="colophon__title">{t.colophon}</h2>
+    <dl class="colophon__list">
+      <div>
+        <dt>{t.artistLabel}</dt>
+        <dd>{site.name[lang]}<span class="colophon__alt" lang={other}>{site.name[other]}</span></dd>
+      </div>
+      <div>
+        <dt>{t.basedInLabel}</dt>
+        <dd>{t.basedIn}</dd>
+      </div>
+      <div>
+        <dt>{t.contactLabel}</dt>
+        <dd>
+          <a class="colophon__email" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="colophon__link" href={site.instagram} target="_blank" rel="me noopener">Instagram</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <p class="colophon__lead">{t.contactLead}</p>
+  <Image src={mark} alt="" width={26} height={26} densities={[1, 2, 3]} class="colophon__mark" />
+  <div class="colophon__bottom">
+    <p>© {year} {site.name[lang]}</p>
+    <p><a href={localize(other, path)} hreflang={other} lang={other}>{t.switchTo}</a></p>
+  </div>
+</footer>

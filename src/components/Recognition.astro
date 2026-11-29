@@ -1,0 +1,23 @@
+---
+import { recognition, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<ul class="cv" role="list">
+  {
+    recognition.map((item) => (
+      <li class="cv__row">
+        <span class="cv__year">{item.year}</span>
+        <span class="cv__what">
+          {item.title[lang]}
+          <span class="cv__note">{item.note[lang]}</span>
+        </span>
+      </li>
+    ))
+  }
+</ul>

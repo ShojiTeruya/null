@@ -1,0 +1,175 @@
+---
+import '@fontsource/shippori-mincho/400.css';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, SITE_URL, site, ui, type Lang } from '../data/site';
+import { localize } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** 言語に依存しないパス（例：'/', '/about/', '/works/kasane/'） */
+  path: string;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  jsonLd?: object;
+  noindex?: boolean;
+  /** 頁の地色：紙（既定）／漆（黒い頁） */
+  tone?: 'paper' | 'lacquer';
+}
+
+const {
+  lang,
+  path,
+  title,
+  description,
+  ogImage = '/images/ogp.jpg',
+  ogImageAlt,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+  tone = 'paper',
+} = Astro.props;
+
+const t = ui[lang];
+const pageTitle = title ? `${title} — ${site.name[lang]}` : t.siteTitle;
+const desc = description ?? t.description;
+const abs = (p: string) => new URL(p, SITE_URL).href;
+const canonical = abs(localize(lang, path));
+const alternates = { ja: abs(localize('ja', path)), en: abs(localize('en', path)) };
+const ogImageUrl = abs(ogImage);
+---
+
+<!doctype html>
+<html lang={lang} data-tone={tone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- JS が動くときだけ「霧から浮かび上がる」準備をする（動かなければ常に表示） -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Google Analytics（Search Console の所有権確認にも使われているため削除しないこと） -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-R2NHXH3543"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-R2NHXH3543');
+    </script>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={site.name[lang]} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="ja" href={alternates.ja} />
+          <link rel="alternate" hreflang="en" href={alternates.en} />
+          <link rel="alternate" hreflang="x-default" href={alternates.ja} />
+        </>
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={tone === 'lacquer' ? '#0e0d0b' : '#f1ede5'} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+
+    <script>
+      // 霧から浮かび上がる：画面に入った図版・詩に焦点が合う（スマホでも動く）
+      const emerging = document.querySelectorAll<HTMLElement>('.emerge');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-clear');
+              observer.unobserve(entry.target);
+            }
+          },
+          { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+        );
+        emerging.forEach((element) => observer.observe(element));
+      } else {
+        emerging.forEach((element) => element.classList.add('is-clear'));
+      }
+
+      // 扉：目次の項目にカーソルを合わせると、図版がその作品に切り替わる（霧から浮かび上がる）
+      const stage = document.querySelector<HTMLElement>('[data-stage]');
+      if (stage) {
+        const items = stage.querySelectorAll<HTMLElement>('[data-stage-item]');
+        const caption = document.querySelector<HTMLElement>('[data-stage-caption]');
+        const defaultCaption = caption?.textContent ?? '';
+        const show = (key: string, text?: string) => {
+          items.forEach((item) => item.classList.toggle('is-active', item.dataset.stageItem === key));
+          if (caption) caption.textContent = text ?? defaultCaption;
+        };
+        document.querySelectorAll<HTMLElement>('[data-stage-key]').forEach((link) => {
+          const enter = () => show(link.dataset.stageKey ?? 'cover', link.dataset.stageCaption);
+          const leave = () => show('cover');
+          link.addEventListener('mouseenter', enter);
+          link.addEventListener('focus', enter);
+          link.addEventListener('mouseleave', leave);
+          link.addEventListener('blur', leave);
+        });
+      }
+
+      // 作品の拡大表示
+      const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer');
+      const frame = viewer?.querySelector<HTMLElement>('.viewer__frame');
+      if (viewer && frame) {
+        document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const image = new Image();
+            image.className = 'viewer__img';
+            image.src = button.dataset.zoom ?? '';
+            image.alt = button.dataset.alt ?? '';
+            frame.replaceChildren(image);
+            viewer.showModal();
+          });
+        });
+        viewer.addEventListener('click', () => viewer.close());
+      }
+
+      // 問い合わせメールのクリックを GA4 のイベントとして計測する
+      document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element ? event.target.closest('a[href^="mailto:"]') : null;
+        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        if (link && gtag) gtag('event', 'contact_email_click', { link_location: location.pathname });
+      });
+    </script>
+  </body>
+</html>

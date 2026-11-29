@@ -1,0 +1,149 @@
+---
+// トップ：扉（題・図版・目次）→ 口絵（霧）→ 序 → 口絵（各作品を一頁ずつ）
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import FullPlate from '../components/FullPlate.astro';
+import Recognition from '../components/Recognition.astro';
+import hero from '../assets/images/hero.jpg';
+import portrait from '../assets/images/profile.jpg';
+import { site, statement, ui, type Lang } from '../data/site';
+import { categories, works } from '../data/works';
+import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
+import { graph, person, website } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const personImage = await getImage({ src: portrait, width: 800, format: 'jpg' });
+const stageSizes = '(min-width: 860px) 440px, 64vw';
+
+// 口絵に載せる作品（章番号は目次と同じ）
+const plates = works
+  .map((work, i) => {
+    const no = chapterNo(i + 1, lang);
+    const category = categories[work.category][lang];
+    const caption =
+      lang === 'ja'
+        ? `${no}　${work.title.ja}　${category}・${kanjiDigits(work.year)}`
+        : `${no}. ${work.title.en} — ${category}, ${work.year}`;
+    return { work, caption, href: localize(lang, `/works/${work.slug}/`) };
+  })
+  .filter(({ work }) => work.featured !== false);
+---
+
+<Base lang={lang} path="/" jsonLd={graph(website(lang), person(lang, personImage.src))}>
+  <!-- 扉 -->
+  <section class="title-page" aria-label={t.tagline}>
+    <h1 class="book-title">
+      <span class="book-title__main">{t.tagline}</span>
+      <span class="book-title__name">{site.name[lang]}</span>
+    </h1>
+
+    <figure class="title-page__plate">
+      <div class="stage" data-stage>
+        <div class="stage__item is-active" data-stage-item="cover">
+          <Picture
+            src={hero}
+            alt={t.heroAlt}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1320]}
+            sizes={stageSizes}
+            quality={80}
+            priority
+            class="focus-in"
+          />
+        </div>
+        {
+          works.map((work) => {
+            const cover = work.images?.[0];
+            if (cover) {
+              return (
+                <div class="stage__item" data-stage-item={work.slug} aria-hidden="true">
+                  <Picture
+                    src={cover.src}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    widths={[480, 720, 960]}
+                    sizes={stageSizes}
+                    quality={78}
+                    loading="lazy"
+                  />
+                </div>
+              );
+            }
+            if (work.poem) {
+              return (
+                <div class="stage__item stage__item--poem" data-stage-item={work.slug} aria-hidden="true">
+                  <p class:list={['stage__poem', `stage__poem--${lang}`]}>{work.poem[lang]}</p>
+                </div>
+              );
+            }
+            return null;
+          })
+        }
+      </div>
+      <figcaption class="stage__caption" data-stage-caption>{t.coverCaption}</figcaption>
+    </figure>
+
+    <Toc lang={lang} />
+  </section>
+
+  <!-- 口絵：霧（四方裁ち落とし） -->
+  <FullPlate src={hero} alt={t.heroAlt} mode="bleed" caption={t.heroCaption} />
+
+  <!-- 序 -->
+  <section class="spread spread--preface" id="about" aria-labelledby="preface-heading">
+    <div class="spread__page spread__page--primary">
+      <div class="preface">
+        <h2 class="label preface__label" id="preface-heading">{t.preface}</h2>
+        <p class="preface__text emerge">{statement[lang]}</p>
+      </div>
+    </div>
+    <div class="spread__page spread__page--secondary">
+      <div class="aside">
+        <h3 class="label">{t.recognition}</h3>
+        <Recognition lang={lang} />
+        <p class="more"><a href={localize(lang, '/about/')}>{t.aboutMore}<span aria-hidden="true"> →</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口絵：作品を一頁ずつ（漆芸は黒い頁） -->
+  {
+    plates.map(({ work, caption, href }) => {
+      const cover = work.images?.[0];
+      if (cover) {
+        return (
+          <FullPlate
+            src={cover.src}
+            alt={cover.alt[lang]}
+            mode={cover.src.width / cover.src.height >= 1.4 ? 'bleed' : 'tall'}
+            href={href}
+            caption={caption}
+            lacquer={work.category === 'urushi'}
+          />
+        );
+      }
+      if (work.poem) {
+        return (
+          <section class="verse-page" aria-label={caption}>
+            <a class="verse-page__body" href={href}>
+              <div class="verse-page__frame">
+                <p class:list={['verse-page__poem', `verse-page__poem--${lang}`, 'emerge']}>{work.poem[lang]}</p>
+              </div>
+              <p class="plate-page__caption">
+                {caption}
+                <span aria-hidden="true"> →</span>
+              </p>
+            </a>
+          </section>
+        );
+      }
+      return null;
+    })
+  }
+</Base>
