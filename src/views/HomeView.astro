@@ -28,8 +28,8 @@ const plates = works
     const category = categories[work.category][lang];
     const caption =
       lang === 'ja'
-        ? `${no}　${work.title.ja}　${category}・${kanjiDigits(work.year)}`
-        : `${no}. ${work.title.en} — ${category}, ${work.year}`;
+        ? `${no}　${work.title.ja}　${category}${work.year ? `・${kanjiDigits(work.year)}` : ''}`
+        : `${no}. ${work.title.en} — ${category}${work.year ? `, ${work.year}` : ''}`;
     return { work, caption, href: localize(lang, `/works/${work.slug}/`) };
   })
   .filter(({ work }) => work.featured !== false);

@@ -157,7 +157,7 @@ main:focus {
 }
 
 html[lang='en'] .label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -304,6 +304,7 @@ html[lang='en'] .book-title__name {
 .stage__item {
   position: absolute;
   inset: 0;
+  overflow: hidden; /* 長い詩が画面幅を押し広げないように */
   opacity: 0;
   filter: blur(18px);
   transition:
@@ -352,7 +353,7 @@ html[lang='en'] .book-title__name {
 .stage__caption {
   min-height: 1.8em;
   margin-top: 18px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.24em;
   text-align: center;
   color: var(--ink-soft);
@@ -434,7 +435,7 @@ html[lang='en'] .toc {
 
 html[lang='en'] .toc__label {
   margin-bottom: 14px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -625,7 +626,7 @@ html[lang='en'] .cv {
 
 .cv__note {
   display: block;
-  font-size: 0.88em;
+  font-size: 1em;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -863,7 +864,7 @@ html[lang='en'] .chapter__meta {
 }
 
 .plate__caption {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -906,7 +907,7 @@ html[lang='en'] .chapter__meta {
 
 .original__label {
   writing-mode: vertical-rl;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -930,12 +931,23 @@ html[lang='en'] .chapter__meta {
   flex: none;
 }
 
+/* 長い詩が頁や画面の幅を押し広げないように */
+.spread__page {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.original .poem-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 html[lang='en'] .poem-scroll {
   direction: ltr;
 }
 
-html[lang='en'] .poem-scroll > .poem--v {
-  margin-left: auto; /* 原文（縦書き）は右寄せ */
+/* 英訳ページの原文（縦書き）は、和文と同じく右から読み始める */
+html[lang='en'] .original .poem-scroll {
+  direction: rtl;
 }
 
 /* 長い詩の章：詩を見開きいっぱいに組み、章題は右（英語は詩の右に原文） */
@@ -1002,7 +1014,7 @@ html[lang='en'] .pager {
 }
 
 html[lang='en'] .pager__mid {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -1013,7 +1025,7 @@ html[lang='en'] .pager__mid {
 
 .pager__dir {
   margin-inline: 0 1.2em;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -1098,7 +1110,7 @@ html[lang='en'] .pager__dir {
   display: grid;
   gap: 2px;
   margin-top: 14px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--muted);
 }
@@ -1167,7 +1179,7 @@ html[lang='en'] .profile__caption [lang='ja'] {
 }
 
 html[lang='en'] .colophon__title {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -1204,7 +1216,7 @@ html[lang='en'] .colophon__list div {
 
 .colophon__alt {
   font-family: var(--en);
-  font-size: 0.92em;
+  font-size: 1em;
   letter-spacing: 0.02em;
   color: var(--muted);
 }
@@ -1325,8 +1337,32 @@ html[lang='en'] .colophon__lead {
     font-size: 0.875rem;
   }
 
-  .book-title__name {
-    margin-top: 7em;
+  html[lang='en'] .book-title__main {
+    max-width: none;
+    font-size: 1.25rem;
+  }
+
+  /* 英語版：スマホでは左揃えの一段組。詩の章は「章題 → 英訳 → 原文」の順 */
+  html[lang='en'] .spread__page {
+    justify-items: start;
+  }
+
+  html[lang='en'] .spread--chapter .spread__page--secondary {
+    display: contents;
+  }
+
+  html[lang='en'] .spread--chapter .chapter__head {
+    order: 1;
+  }
+
+  html[lang='en'] .spread--chapter .spread__page--primary {
+    order: 2;
+  }
+
+  html[lang='en'] .spread--chapter .original {
+    order: 3;
+    width: 100%;
+    margin-top: 0;
   }
 
   html[lang='ja'] .toc {

@@ -56,7 +56,7 @@ export function artwork(work: Work, lang: Lang, image?: string) {
     ...(work.title[other] !== work.title[lang] && { alternateName: work.title[other] }),
     url: abs(localize(lang, `/works/${work.slug}/`)),
     inLanguage: lang,
-    dateCreated: String(work.year),
+    ...(work.year && { dateCreated: String(work.year) }),
     creator: { '@type': 'Person', '@id': PERSON_ID, name: site.name[lang] },
     ...(image && { image: abs(image) }),
     ...(work.category === 'urushi' && { artform: lang === 'ja' ? '漆芸' : 'Urushi (Japanese lacquer)' }),

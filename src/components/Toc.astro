@@ -24,7 +24,7 @@ const t = ui[lang];
         const caption =
           lang === 'ja'
             ? `${no}　${work.title.ja}　${category}`
-            : `${no}. ${work.title.en} — ${category}, ${work.year}`;
+            : `${no}. ${work.title.en} — ${category}${work.year ? `, ${work.year}` : ''}`;
         return (
           <li>
             <a

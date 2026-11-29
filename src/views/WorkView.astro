@@ -36,14 +36,16 @@ const zoomed = work.images
 const name = site.name[lang];
 const poemInline = work.poem ? poemExcerpt(work.poem[lang]).replaceAll('\n', lang === 'ja' ? '／' : ' / ') : '';
 const longPoem = work.poem ? isLongPoem(work.poem.ja) : false;
+const yj = work.year ? `（${work.year}）` : '';
+const ye = work.year ? ` (${work.year})` : '';
 const description = {
-  photo: { ja: `${name}の写真作品『${title}』（${work.year}）。`, en: `${title} (${work.year}), a photographic work by ${name}.` },
-  urushi: { ja: `${name}の漆芸作品「${title}」（${work.year}）。`, en: `${title} (${work.year}), an urushi (Japanese lacquer) work by ${name}.` },
-  poetry: { ja: `${name}の詩「${title}」（${work.year}）。${poemInline}`, en: `“${title}” (${work.year}), a poem by ${name}. ${poemInline}` },
-  fiction: { ja: `${name}の小説「${title}」（${work.year}）。`, en: `“${title}” (${work.year}), fiction by ${name}.` },
+  photo: { ja: `${name}の写真作品『${title}』${yj}。`, en: `${title}${ye}, a photographic work by ${name}.` },
+  urushi: { ja: `${name}の漆芸作品「${title}」${yj}。`, en: `${title}${ye}, an urushi (Japanese lacquer) work by ${name}.` },
+  poetry: { ja: `${name}の詩「${title}」${yj}。${poemInline}`, en: `“${title}”${ye}, a poem by ${name}. ${poemInline}` },
+  fiction: { ja: `${name}の小説「${title}」${yj}。`, en: `“${title}”${ye}, fiction by ${name}.` },
 }[work.category][lang];
 
-const meta = lang === 'ja' ? `${category}・${kanjiDigits(work.year)}` : `${category}, ${work.year}`;
+const meta = lang === 'ja' ? `${category}${work.year ? `・${kanjiDigits(work.year)}` : ''}` : `${category}${work.year ? `, ${work.year}` : ''}`;
 
 // 見開きの片側に収まる大きさで画像を読み込む
 const sizesFor = (image: WorkImage) => {

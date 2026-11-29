@@ -19,7 +19,8 @@ export interface Work {
   /** URL に使う識別子：/works/<slug>/ */
   slug: string;
   category: Category;
-  year: number;
+  /** 任意：制作年（分からない場合は省略） */
+  year?: number;
   title: Text;
   /** 任意：作品・シリーズについての短い文章 */
   statement?: Text;
@@ -109,6 +110,18 @@ export const works: Work[] = [
         'by just that one beat',
         'step by step\nI come apart\neach time I cross the tracks\nthe border arrives late\nand people,\nthings,\ntear me open',
       ].join('\n\n'),
+    },
+  },
+  {
+    slug: 'ohayo',
+    category: 'poetry',
+    title: { ja: 'おはよう', en: 'Good Morning' },
+    // 目次からのみ（トップの口絵には出さない）。制作年は未設定
+    featured: false,
+    poem: {
+      ja: '朝のぬめりが顔を這う\nナメクジの人差し指\n瞼をめぐる\n額の塩に触れ\nジリ\n目頭に溜まる\n半透明の膜が\n朝ぼらけに染まるころ\nスワイプの森が\nしめる',
+      // 英訳は下訳（作者の確認待ち）。「しめる」（湿る／閉める／締める）の多義は訳しきれない
+      en: 'The slick of morning crawls across my face\na slug’s index finger\ncircling the eyelids\ntouching the salt on my brow\njiri—\npooling at the inner corners of my eyes\na translucent film\ntinged by the first light of dawn\nas the forest of swipes\ncloses in, damp',
     },
   },
 ];
