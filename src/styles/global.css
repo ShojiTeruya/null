@@ -1367,6 +1367,12 @@ html[lang='en'] .colophon__lead {
 /* ---------- スマートフォン・タブレット ---------- */
 
 @media (max-width: 859px) {
+  /* PC では一節が一画面なので節の境目が自然に生まれるが、
+     スマホでは節が縦に続くため、節と節のあいだに一定の間（ま）を置く */
+  :root {
+    --section-gap: clamp(88px, 24vw, 128px);
+  }
+
   .title-page {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1375,7 +1381,7 @@ html[lang='en'] .colophon__lead {
     align-items: start;
     gap: 48px 18px;
     min-height: 0;
-    padding: 20px var(--margin) 24px;
+    padding: 20px var(--margin) var(--section-gap);
   }
 
   .title-page__plate {
@@ -1454,6 +1460,11 @@ html[lang='en'] .colophon__lead {
     padding: 40px var(--margin) 48px;
   }
 
+  /* トップの「序」：口絵との間を空け、下は次の図版の余白と合わせて一つの間にする */
+  .spread--preface {
+    padding-block: var(--section-gap) calc(var(--section-gap) / 2);
+  }
+
   .spread::after {
     display: none;
   }
@@ -1514,9 +1525,31 @@ html[lang='en'] .colophon__lead {
     height: auto;
   }
 
+  /* 図版の頁は上下に半分ずつの間を持つ。紙の頁と漆（黒）の頁が続いても、
+     キャプションが次の図版に貼りつかない */
+  .plate-page--tall {
+    padding-block: calc(var(--section-gap) / 2);
+  }
+
+  /* 作品の図版は端まで広げず、本の頁に置かれた図版として左右に余白を取る
+     （裁ち落としは口絵だけ）。キャプションの左端と図版の左端をそろえる */
+  .plate-page--tall .plate-page__frame {
+    padding-inline: var(--margin);
+  }
+
+  /* 詩の頁も同じ間で区切る（図版の頁と同じく上下に半分ずつ） */
+  .verse-page {
+    padding-bottom: calc(var(--section-gap) / 2);
+  }
+
   .verse-page__frame {
     min-height: 0;
-    padding: 18vh var(--margin) 14vh;
+    padding: calc(var(--section-gap) / 2) var(--margin) 24px;
+  }
+
+  /* 奥付も同じ間で（直前の頁の下の余白と合わせて一つの間） */
+  .colophon {
+    margin-top: calc(var(--section-gap) / 2);
   }
 
   .verse-page__poem--ja {
@@ -1798,6 +1831,23 @@ html.has-cursor .plate__zoom {
 
   ::view-transition-new(root) {
     animation: fog-in 0.62s var(--ease) both;
+  }
+}
+
+/* スマホでは指で速く流すので、霧は浅く短く。詩も早めに現れる */
+@media (prefers-reduced-motion: no-preference) and (max-width: 859px) {
+  html.js .emerge {
+    filter: blur(10px);
+    opacity: 0.4;
+    transition:
+      filter 1s var(--ease),
+      opacity 0.8s var(--ease);
+  }
+
+  html.js .verse--ink .verse__line,
+  html.js .verse.emerge.is-clear .verse__line {
+    animation-duration: 0.8s;
+    animation-delay: calc(min(var(--i), 24) * 60ms + 80ms);
   }
 }
 
