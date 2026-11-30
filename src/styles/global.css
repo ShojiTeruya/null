@@ -1388,13 +1388,27 @@ html[lang='en'] .colophon__lead {
     width: 100%;
   }
 
+  /* スマホの文字の段階：注記 13px／本文・詩 15px／題 19〜20px／章番号 44px。
+     小さな画面でも題と本文の差を残し、PC と同じ緩急をつくる */
   .book-title__main {
-    font-size: 0.875rem;
+    font-size: 1.25rem;
   }
 
   html[lang='en'] .book-title__main {
     max-width: none;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .chapter__head {
+    --no: 2.75rem;
+  }
+
+  html[lang='ja'] .chapter__title {
+    font-size: 1.1875rem;
+  }
+
+  html[lang='en'] .chapter__title {
+    font-size: 1.375rem;
   }
 
   /* 英語のヘッダーも日本語と同じく一行に収める */
@@ -1552,8 +1566,13 @@ html[lang='en'] .colophon__lead {
     margin-top: calc(var(--section-gap) / 2);
   }
 
+  /* トップの詩は本文より一段大きく（PC と同じく、注記より小さくしない） */
   .verse-page__poem--ja {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .verse-page__poem--en {
+    font-size: 1.125rem;
   }
 
   /* 「次へ」「前へ」は題の上の行に */
