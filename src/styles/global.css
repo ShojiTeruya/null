@@ -236,39 +236,25 @@ html[lang='en'] .title-page {
   grid-template-areas: 'title plate toc';
 }
 
-/* 題：縦組みの書名と著者名 */
+/* 題：縦組みの書名（著者名は読み上げ用に隠す。flex は縦組みの題を箱として扱うため） */
 .book-title {
   grid-area: title;
   justify-self: center;
   display: flex;
-  flex-direction: row-reverse;
   align-items: flex-start;
-  gap: clamp(14px, 1.6vw, 22px);
   font-size: inherit;
   font-weight: 400;
   line-height: 1;
 }
 
-/* 題は大きく、著者名は小さく：大小の差で緊張感をつくる */
 .book-title__main {
   writing-mode: vertical-rl;
   font-size: clamp(0.875rem, 1.3vw, 1.25rem);
   letter-spacing: 0.5em;
 }
 
-/* 著者名は題の下端に揃える */
-.book-title__name {
-  writing-mode: vertical-rl;
-  align-self: flex-end;
-  font-size: 0.8125rem;
-  letter-spacing: 0.5em;
-  color: var(--ink-soft);
-}
-
 html[lang='en'] .book-title {
   justify-self: start;
-  flex-direction: column;
-  gap: 18px;
 }
 
 html[lang='en'] .book-title__main {
@@ -279,14 +265,6 @@ html[lang='en'] .book-title__main {
   line-height: 1.2;
   letter-spacing: 0;
   text-wrap: balance;
-}
-
-html[lang='en'] .book-title__name {
-  writing-mode: horizontal-tb;
-  align-self: auto;
-  font-size: 0.8125rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 /* 図版：目次の項目に合わせて切り替わる */
@@ -910,6 +888,7 @@ html[lang='en'] .chapter__meta {
 .original {
   display: flex;
   flex-direction: row-reverse;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 18px;
   width: min(100%, 22rem);
@@ -1740,6 +1719,7 @@ html.has-cursor .plate__zoom {
   margin-top: 10px;
   font-size: 0.8125rem;
   letter-spacing: 0.16em;
+  white-space: nowrap;
   color: var(--muted);
   transition: opacity 0.4s var(--ease);
 }
@@ -1758,14 +1738,6 @@ html.has-cursor .plate__zoom {
 }
 
 /* 英訳ページの原文：案内は原文の下に一行で（右から読むので右寄せ） */
-.scroll-hint {
-  white-space: nowrap;
-}
-
-.original {
-  flex-wrap: wrap;
-}
-
 .original .scroll-hint {
   flex-basis: 100%;
   margin-top: 0;
