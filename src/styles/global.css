@@ -1175,12 +1175,168 @@ html[lang='en'] .profile__caption [lang='ja'] {
   letter-spacing: 0.3em;
 }
 
-/* 見開きの下に置く経歴 */
-.about-cv {
+/* ---------- ステートメントと漂為流転（作家の頁） ---------- */
+
+/* 見開きの下に、本の後半の頁として続ける */
+.essay,
+.creed {
+  width: min(100% - 2 * var(--margin), var(--spread-w));
+  margin: clamp(120px, 18vh, 220px) auto 0;
+}
+
+/* ステートメント：説明の文章なので横組み。和文は見出しを右に縦に置く（序と同じ構え） */
+.essay {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.essay__label {
+  writing-mode: vertical-rl;
+  margin: 0;
+}
+
+.essay__body {
+  width: min(100%, 34em);
+  font-size: 0.9375rem;
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+  text-align: justify;
+}
+
+.essay__body p,
+.creed__body p {
+  margin: 0;
+}
+
+.essay__body p + p {
+  margin-top: 1.6em;
+}
+
+html[lang='en'] .essay {
   display: grid;
+  grid-template-columns: min(100%, 32em);
+  gap: 20px;
+}
+
+html[lang='en'] .essay__label {
+  writing-mode: horizontal-tb;
+}
+
+html[lang='en'] .essay__body {
+  width: auto;
+  font-size: 1.125rem;
+  line-height: 1.62;
+  letter-spacing: 0.01em;
+  text-align: left;
+  hyphens: auto;
+}
+
+html[lang='en'] .essay__body p + p {
+  margin-top: 1em;
+}
+
+cite {
+  font-style: italic;
+}
+
+/* 英文の中の「漂為流転」は和文の書体で */
+html[lang='en'] .ja-term {
+  font-family: var(--ja);
+  font-style: normal;
+  font-size: 0.92em;
+  letter-spacing: 0.12em;
+}
+
+/* 漂為流転：詩に近い言葉なので、和文は縦組み（題は右、本文は右から左へ） */
+.creed {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) max-content;
+  grid-template-areas:
+    'body head'
+    'hint .';
+  justify-content: center;
+  column-gap: clamp(32px, 5vw, 80px);
+}
+
+.creed__head {
+  grid-area: head;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
   gap: 16px;
-  width: min(100% - 2 * var(--margin), 25rem);
-  margin: 0 auto;
+}
+
+.creed__label {
+  writing-mode: vertical-rl;
+  margin: 0;
+}
+
+.creed__title {
+  writing-mode: vertical-rl;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.5em;
+}
+
+.creed__scroll {
+  grid-area: body;
+  min-width: 0;
+}
+
+.creed__hint {
+  grid-area: hint;
+}
+
+html[lang='ja'] .creed__body {
+  direction: ltr;
+  flex: none;
+  writing-mode: vertical-rl;
+  inline-size: 30em; /* 一列はおよそ二十五字 */
+  font-size: 1rem;
+  line-height: 2.4;
+  letter-spacing: 0.16em;
+}
+
+html[lang='ja'] .creed__body p + p {
+  margin-block-start: 1.6em; /* 連と連の間 */
+}
+
+html[lang='en'] .creed {
+  grid-template-columns: min(100%, 32em);
+  grid-template-areas:
+    'head'
+    'body';
+  row-gap: 24px;
+}
+
+html[lang='en'] .creed__head {
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[lang='en'] .creed__label,
+html[lang='en'] .creed__title {
+  writing-mode: horizontal-tb;
+}
+
+html[lang='en'] .creed__title {
+  font-size: 1.5rem;
+  letter-spacing: 0.32em;
+}
+
+html[lang='en'] .creed__body {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+html[lang='en'] .creed__body p + p {
+  margin-top: 1em;
 }
 
 /* ---------- 奥付（フッター） ---------- */
@@ -1567,8 +1723,62 @@ html[lang='en'] .colophon__lead {
     align-items: flex-end;
   }
 
-  .about-cv {
-    margin-top: 8px;
+  /* 作家の頁：ステートメントと漂為流転も、他の節と同じ間で区切る
+     （見開きの下には余白があるので、ステートメントの上は半分） */
+  .essay {
+    margin-top: calc(var(--section-gap) / 2);
+  }
+
+  .creed {
+    margin-top: var(--section-gap);
+  }
+
+  /* スマホでは和文も見出しを上に置き、本文は横組みで読む */
+  .essay {
+    display: grid;
+    gap: 20px;
+  }
+
+  .essay__label,
+  .creed__label,
+  .creed__title {
+    writing-mode: horizontal-tb;
+  }
+
+  .creed,
+  html[lang='en'] .creed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'body';
+    row-gap: 24px;
+  }
+
+  .creed__head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  html[lang='ja'] .creed__title {
+    font-size: 1.25rem;
+  }
+
+  html[lang='ja'] .creed__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    writing-mode: horizontal-tb;
+    inline-size: auto;
+    font-size: 0.9375rem;
+    line-height: 2.2;
+    letter-spacing: 0.08em;
+  }
+
+  html[lang='ja'] .creed__body p + p {
+    margin-block-start: 1.6em;
+  }
+
+  .creed__hint {
+    display: none;
   }
 }
 

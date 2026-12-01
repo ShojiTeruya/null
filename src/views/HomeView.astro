@@ -9,7 +9,7 @@ import ThumbIndex from '../components/ThumbIndex.astro';
 import Verse from '../components/Verse.astro';
 import hero from '../assets/images/hero.jpg';
 import portrait from '../assets/images/profile.jpg';
-import { site, statement, ui, type Lang } from '../data/site';
+import { preface, site, ui, type Lang } from '../data/site';
 import { categories, poemExcerpt, works } from '../data/works';
 import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
 import { graph, person, website } from '../lib/schema';
@@ -128,14 +128,14 @@ const titleParts = lang === 'ja' ? [...t.tagline] : t.tagline.split(' ');
     <div class="spread__page spread__page--primary">
       <div class="preface">
         <h2 class="label preface__label" id="preface-heading">{t.preface}</h2>
-        <Verse text={statement[lang]} class="preface__text emerge" />
+        <Verse text={preface[lang]} class="preface__text emerge" />
       </div>
     </div>
     <div class="spread__page spread__page--secondary">
       <div class="aside">
         <h3 class="label">{t.recognition}</h3>
         <Recognition lang={lang} />
-        <p class="more"><a href={localize(lang, '/about/')}>{t.aboutMore}<span aria-hidden="true"> →</span></a></p>
+        <p class="more"><a href={localize(lang, '/about/#statement')}>{t.aboutMore}<span aria-hidden="true"> →</span></a></p>
       </div>
     </div>
   </section>

@@ -1,11 +1,11 @@
 ---
-// 略歴：見開き（肖像と名前の頁＋ステートメントと経歴の頁）
+// 作家：見開き（肖像と名前の頁＋選出・掲載の頁）→ ステートメント（横組みの散文）→ 漂為流転（縦組み）
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Recognition from '../components/Recognition.astro';
-import Verse from '../components/Verse.astro';
+import Prose from '../components/Prose.astro';
 import portrait from '../assets/images/profile.jpg';
-import { site, statement, ui, type Lang } from '../data/site';
+import { philosophy, site, statement, ui, type Lang } from '../data/site';
 import { otherLang } from '../lib/i18n';
 import { graph, profilePage } from '../lib/schema';
 
@@ -52,12 +52,32 @@ const personImage = await getImage({ src: portrait, width: 800, format: 'jpg' })
     </div>
 
     <div class="spread__page spread__page--secondary">
-      <Verse text={statement[lang]} class="preface__text verse--ink" />
+      <div class="aside">
+        <h2 class="label" id="recognition-heading">{t.recognition}</h2>
+        <Recognition lang={lang} />
+      </div>
     </div>
   </article>
 
-  <section class="about-cv" aria-labelledby="recognition-heading">
-    <h2 class="label" id="recognition-heading">{t.recognition}</h2>
-    <Recognition lang={lang} />
+  <!-- ステートメント：説明の文章なので、和文も横組みで読みやすく -->
+  <section class="essay" id="statement" aria-labelledby="statement-heading">
+    <h2 class="label essay__label" id="statement-heading">{t.statement}</h2>
+    <div class="essay__body emerge">
+      {statement[lang].map((paragraph) => <Prose text={paragraph} />)}
+    </div>
+  </section>
+
+  <!-- 漂為流転：詩に近い言葉なので、和文は縦組みで（入りきらなければ横へ読み進める） -->
+  <section class="creed" id="philosophy" aria-labelledby="philosophy-heading">
+    <header class="creed__head">
+      <p class="label creed__label">{t.philosophy}</p>
+      <h2 class="creed__title" id="philosophy-heading" lang="ja">{t.philosophyTitle}</h2>
+    </header>
+    <div class:list={['creed__scroll', lang === 'ja' && 'poem-scroll']}>
+      <div class="creed__body emerge">
+        {philosophy[lang].map((stanza) => <Prose text={stanza} />)}
+      </div>
+    </div>
+    {lang === 'ja' && <p class="scroll-hint creed__hint" aria-hidden="true">{t.scrollHint}</p>}
   </section>
 </Base>

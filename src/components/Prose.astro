@@ -1,0 +1,33 @@
+---
+// 散文の一段落。*…* は作品名（斜体）、英文中の「漂為流転」は和文の書体で組む。
+// 段落の中の改行（\n）は行を分ける。
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const lines = text.split('\n');
+const parts = (line: string) => line.split(/(\*[^*]+\*|漂為流転)/).filter(Boolean);
+---
+
+<p class={className}>
+  {
+    lines.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {parts(line).map((part) =>
+          part.startsWith('*') ? (
+            <cite>{part.slice(1, -1)}</cite>
+          ) : part === '漂為流転' ? (
+            <span class="ja-term" lang="ja">
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}
+      </>
+    ))
+  }
+</p>
