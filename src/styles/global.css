@@ -26,6 +26,7 @@ html[data-tone='lacquer'],
   --ink-soft: #d8d3c8;
   --muted: #a39e93;
   --line: #3a3732;
+  --gold: #c8a96a; /* 沈金の金 */
   color-scheme: dark;
 }
 
@@ -707,6 +708,27 @@ a:hover > .plate-page__caption {
   font-size: clamp(0.9375rem, 1.7vw, 1.5rem);
   font-style: italic;
   line-height: 1.35;
+}
+
+/* 制作中の作品：題を大きく置く。完成形（黒漆に沈金の金文字）にならって金の色で */
+.zero-mark {
+  margin: 0;
+  font-family: var(--en);
+  font-size: clamp(9rem, 22vw, 20rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.zero-mark--small {
+  font-size: clamp(5rem, 9vw, 8rem);
+  color: var(--ink-soft);
+}
+
+.stage__item--mark {
+  display: grid;
+  place-items: center;
 }
 
 /* ---------- 章（作品の頁） ---------- */
@@ -1536,6 +1558,37 @@ html[lang='en'] .colophon__lead {
 
   .chapter__head {
     --no: 2.75rem;
+  }
+
+  /* 作品の説明と項目（技法・寸法など）がある章は、スマホでは横組みで読む
+     （縦組みのままだと列が増えて画面の幅を越える） */
+  html[lang='ja'] .chapter__head:has(.chapter__details) {
+    writing-mode: horizontal-tb;
+    width: 100%;
+  }
+
+  html[lang='ja'] .chapter__head:has(.chapter__details) .chapter__title,
+  html[lang='ja'] .chapter__head:has(.chapter__details) .chapter__meta {
+    margin-right: 0;
+    padding-top: 0;
+  }
+
+  html[lang='ja'] .chapter__head:has(.chapter__details) .chapter__title {
+    margin-top: 1rem;
+  }
+
+  html[lang='ja'] .chapter__head:has(.chapter__details) .chapter__statement {
+    max-height: none;
+    margin: 24px 0 0;
+    padding-top: 0;
+    font-size: 0.9375rem;
+    line-height: 2;
+  }
+
+  html[lang='ja'] .chapter__head:has(.chapter__details) .chapter__details div {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 12px;
   }
 
   html[lang='ja'] .chapter__title {

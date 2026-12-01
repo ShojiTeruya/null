@@ -17,11 +17,11 @@ export function person(lang: Lang, image?: string) {
     jobTitle: lang === 'ja' ? 'アーティスト' : 'Artist',
     description:
       lang === 'ja'
-        ? '詩・小説・写真・漆芸を手がけるアーティスト'
-        : 'Artist working across poetry, fiction, photography, and urushi',
+        ? '詩・写真・漆芸を手がけるアーティスト'
+        : 'Artist working across poetry, photography, and urushi',
     homeLocation: { '@type': 'Place', name: lang === 'ja' ? '沖縄' : 'Okinawa, Japan' },
     knowsAbout:
-      lang === 'ja' ? ['詩', '小説', '写真', '漆芸'] : ['Poetry', 'Fiction', 'Photography', 'Urushi'],
+      lang === 'ja' ? ['詩', '写真', '漆芸'] : ['Poetry', 'Photography', 'Urushi'],
     sameAs: [site.instagram],
   };
 }

@@ -3,7 +3,7 @@
 // 項目にカーソルを合わせると、扉の図版がその作品に切り替わる（data-stage-*）。
 import type { Lang } from '../data/site';
 import { ui } from '../data/site';
-import { categories, works } from '../data/works';
+import { categoryLabel, works } from '../data/works';
 import { chapterNo, localize } from '../lib/i18n';
 
 interface Props {
@@ -20,7 +20,7 @@ const t = ui[lang];
     {
       works.map((work, i) => {
         const no = chapterNo(i + 1, lang);
-        const category = categories[work.category][lang];
+        const category = categoryLabel(work, lang);
         const caption =
           lang === 'ja'
             ? `${no}　${work.title.ja}　${category}`

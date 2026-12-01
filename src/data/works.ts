@@ -6,7 +6,7 @@ import kasane from '../assets/works/kasane.jpg';
 
 type Text<T = string> = Record<Lang, T>;
 
-export type Category = 'photo' | 'urushi' | 'poetry' | 'fiction';
+export type Category = 'photo' | 'urushi' | 'poetry';
 
 export interface WorkImage {
   src: ImageMetadata;
@@ -28,17 +28,30 @@ export interface Work {
   details?: Text<{ label: string; value: string }[]>;
   /** 写真・漆芸など：1枚目が一覧のサムネイルになる */
   images?: WorkImage[];
-  /** 詩・小説の抜粋：改行は \n */
+  /** 詩の本文：改行は \n、連の区切りは空行 */
   poem?: Text;
   /** トップの口絵（全面図版）に載せない場合は false */
   featured?: boolean;
+  /** 制作中の作品。分類の横に「制作中」と出す */
+  status?: 'in-progress';
+  /** 黒い頁（漆の地）で見せる。漆芸は自動で黒い頁になる */
+  tone?: 'lacquer';
 }
 
 export const categories: Record<Category, Text> = {
   photo: { ja: '写真', en: 'Photography' },
   urushi: { ja: '漆芸', en: 'Urushi' },
   poetry: { ja: '詩', en: 'Poetry' },
-  fiction: { ja: '小説', en: 'Fiction' },
+};
+
+/** 作品を黒い頁で見せるか */
+export const isLacquer = (work: Work) => work.category === 'urushi' || work.tone === 'lacquer';
+
+/** 分類（と制作中）の表記：「詩・制作中」「Poetry, in progress」 */
+export const categoryLabel = (work: Work, lang: Lang) => {
+  const name = categories[work.category][lang];
+  if (work.status !== 'in-progress') return name;
+  return lang === 'ja' ? `${name}・制作中` : `${name}, in progress`;
 };
 
 /**
@@ -122,6 +135,37 @@ export const works: Work[] = [
       ja: '朝のぬめりが顔を這う\nナメクジの人差し指\n瞼をめぐる\n額の塩に触れ\nジリ\n目頭に溜まる\n半透明の膜が\n朝ぼらけに染まるころ\nスワイプの森が\nしめる',
       // 英訳は下訳（作者の確認待ち）。「しめる」（湿る／閉める／締める）の多義は訳しきれない
       en: 'The slick of morning crawls across my face\na slug’s index finger\ncircling the eyelids\ntouching the salt on my brow\njiri—\npooling at the inner corners of my eyes\na translucent film\ntinged by the first light of dawn\nas the forest of swipes\ncloses in, damp',
+    },
+  },
+  {
+    // 制作中。文言はステートメント（src/data/site.ts）の《0》の段落から。
+    // 完成形が黒漆に沈金の金文字なので、黒い頁で見せる。制作年は完成時に入れる
+    slug: 'zero',
+    category: 'poetry',
+    status: 'in-progress',
+    tone: 'lacquer',
+    title: { ja: '0', en: '0' },
+    statement: {
+      ja: '人間が積み重ねてきた知の秩序を、その積み重ねから生まれた技術に、人間自身の指示によって崩させる。その可能性を、詩の制作過程そのものに組み込んでいる。',
+      en: 'Into the making of the poem, I introduce the possibility that humans might undo the order of knowledge they have built up, instructing a technology born of that very accumulation to do so.',
+    },
+    details: {
+      ja: [
+        { label: '形式', value: '多言語詩' },
+        { label: '言語', value: '日本語の原稿の多言語化を人工知能に委ね、英語の部分は言語を破綻させる方法までも委ねる' },
+        { label: '完成の形（予定）', value: '全面を研ぎ出した黒漆の面にレーザーで彫り込み、沈金によって金の文字として現す' },
+      ],
+      en: [
+        { label: 'Form', value: 'Multilingual poem' },
+        {
+          label: 'Language',
+          value: 'Translation of the original Japanese text entrusted to artificial intelligence, along with the means by which the English passages break down',
+        },
+        {
+          label: 'Planned form',
+          value: 'Laser-engraved into a black urushi surface sanded across its entire face; the text emerges in gold through chinkin',
+        },
+      ],
     },
   },
 ];

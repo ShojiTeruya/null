@@ -4,7 +4,7 @@ import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Verse from '../components/Verse.astro';
 import { site, ui, type Lang } from '../data/site';
-import { categories, isLongPoem, poemExcerpt, works, type Work, type WorkImage } from '../data/works';
+import { categoryLabel, isLacquer, isLongPoem, poemExcerpt, works, type Work, type WorkImage } from '../data/works';
 import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
 import { artwork, graph } from '../lib/schema';
 
@@ -20,7 +20,7 @@ const index = works.findIndex((w) => w.slug === work.slug);
 const no = chapterNo(index + 1, lang);
 const prev = index > 0 ? works[index - 1] : null;
 const next = index < works.length - 1 ? works[index + 1] : null;
-const category = categories[work.category][lang];
+const category = categoryLabel(work, lang);
 const title = work.title[lang];
 const cover = work.images?.[0];
 
@@ -43,7 +43,6 @@ const description = {
   photo: { ja: `${name}の写真作品『${title}』${yj}。`, en: `${title}${ye}, a photographic work by ${name}.` },
   urushi: { ja: `${name}の漆芸作品「${title}」${yj}。`, en: `${title}${ye}, an urushi (Japanese lacquer) work by ${name}.` },
   poetry: { ja: `${name}の詩「${title}」${yj}。${poemInline}`, en: `“${title}”${ye}, a poem by ${name}. ${poemInline}` },
-  fiction: { ja: `${name}の小説「${title}」${yj}。`, en: `“${title}”${ye}, fiction by ${name}.` },
 }[work.category][lang];
 
 const meta = lang === 'ja' ? `${category}${work.year ? `・${kanjiDigits(work.year)}` : ''}` : `${category}${work.year ? `, ${work.year}` : ''}`;
@@ -68,7 +67,7 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
   ogImageAlt={cover?.alt[lang]}
   ogType="article"
   jsonLd={graph(artwork(work, lang, og?.src))}
-  tone={work.category === 'urushi' ? 'lacquer' : 'paper'}
+  tone={isLacquer(work) ? 'lacquer' : 'paper'}
 >
   <article class="chapter">
     <div class:list={['spread', 'spread--chapter', longPoem && 'spread--long']}>
@@ -127,6 +126,11 @@ const chapterOf = (w: Work) => chapterNo(works.indexOf(w) + 1, lang);
                 {image.caption && <figcaption class="plate__caption">{image.caption[lang]}</figcaption>}
               </figure>
             ))
+        }
+        {
+          !work.images && !work.poem && (
+            <p class="zero-mark emerge" aria-hidden="true">{title}</p>
+          )
         }
         {
           work.poem && (

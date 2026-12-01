@@ -10,7 +10,7 @@ import Verse from '../components/Verse.astro';
 import hero from '../assets/images/hero.jpg';
 import portrait from '../assets/images/profile.jpg';
 import { preface, site, ui, type Lang } from '../data/site';
-import { categories, poemExcerpt, works } from '../data/works';
+import { categoryLabel, isLacquer, poemExcerpt, works } from '../data/works';
 import { chapterNo, kanjiDigits, localize } from '../lib/i18n';
 import { graph, person, website } from '../lib/schema';
 
@@ -27,7 +27,7 @@ const stageSizes = '(min-width: 860px) 440px, 64vw';
 const plates = works
   .map((work, i) => {
     const no = chapterNo(i + 1, lang);
-    const category = categories[work.category][lang];
+    const category = categoryLabel(work, lang);
     const caption =
       lang === 'ja'
         ? `${no}　${work.title.ja}　${category}${work.year ? `・${kanjiDigits(work.year)}` : ''}`
@@ -110,7 +110,11 @@ const titleParts = lang === 'ja' ? [...t.tagline] : t.tagline.split(' ');
                 </div>
               );
             }
-            return null;
+            return (
+              <div class="stage__item stage__item--mark" data-stage-item={work.slug} aria-hidden="true">
+                <span class="zero-mark zero-mark--small">{work.title[lang]}</span>
+              </div>
+            );
           })
         }
       </div>
@@ -153,7 +157,7 @@ const titleParts = lang === 'ja' ? [...t.tagline] : t.tagline.split(' ');
             mode={cover.src.width / cover.src.height >= 1.4 ? 'bleed' : 'tall'}
             href={href}
             caption={caption}
-            lacquer={work.category === 'urushi'}
+            lacquer={isLacquer(work)}
           />
         );
       }
@@ -172,7 +176,20 @@ const titleParts = lang === 'ja' ? [...t.tagline] : t.tagline.split(' ');
           </section>
         );
       }
-      return null;
+      // 図版も本文もまだない作品（制作中）：題だけを黒い頁に大きく置く
+      return (
+        <section class="verse-page tone-lacquer" id={`plate-${work.slug}`} aria-label={caption}>
+          <a class="verse-page__body" href={href}>
+            <div class="verse-page__frame">
+              <p class="zero-mark emerge" aria-hidden="true">{work.title[lang]}</p>
+            </div>
+            <p class="plate-page__caption">
+              {caption}
+              <span aria-hidden="true"> →</span>
+            </p>
+          </a>
+        </section>
+      );
     })
   }
 
